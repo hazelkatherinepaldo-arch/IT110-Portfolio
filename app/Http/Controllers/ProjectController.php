@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Project;
 use App\Http\Requests\StoreProjectRequest;
 use App\Http\Requests\UpdateProjectRequest;
+use App\Models\Project;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Response;
 
 class ProjectController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
         $projects = Project::latest()->get();
 
@@ -18,12 +20,12 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function create()
+    public function create(): Response
     {
         return inertia('Projects/Create');
     }
 
-    public function store(StoreProjectRequest $request)
+    public function store(StoreProjectRequest $request): RedirectResponse
     {
         $validated = $request->validated();
 
@@ -38,20 +40,24 @@ class ProjectController extends Controller
             ->with('success', 'Project added successfully!');
     }
 
-    public function show(Project $project)
+    public function show(Project $project): Response
     {
-        //
+        return inertia('Projects/Show', [
+            'project' => $project,
+        ]);
     }
 
-    public function edit(Project $project)
+    public function edit(Project $project): Response
     {
         return inertia('Projects/Edit', [
             'project' => $project,
         ]);
     }
 
-    public function update(UpdateProjectRequest $request, Project $project)
-    {
+    public function update(
+        UpdateProjectRequest $request,
+        Project $project
+    ): RedirectResponse {
         $validated = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -71,7 +77,7 @@ class ProjectController extends Controller
             ->with('success', 'Project updated successfully!');
     }
 
-    public function destroy(Project $project)
+    public function destroy(Project $project): RedirectResponse
     {
         if ($project->image) {
             Storage::disk('public')->delete($project->image);

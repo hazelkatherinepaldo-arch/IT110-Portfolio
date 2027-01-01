@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProjectController;
 use App\Models\Project;
+use Illuminate\Support\Facades\Route;
 
 // Public Homepage
 Route::get('/', function () {

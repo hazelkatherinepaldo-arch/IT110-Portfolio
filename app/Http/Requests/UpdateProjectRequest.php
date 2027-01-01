@@ -11,6 +11,9 @@ class UpdateProjectRequest extends FormRequest
         return $this->user()?->is_owner === true;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         return [
