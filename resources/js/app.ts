@@ -1,8 +1,5 @@
 import { createInertiaApp } from '@inertiajs/vue3';
-import {
-    plugin as FormKitPlugin,
-    defaultConfig,
-} from '@formkit/vue';
+import { plugin as FormKitPlugin, defaultConfig } from '@formkit/vue';
 import { initializeTheme } from '@/composables/useAppearance';
 import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';

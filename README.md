@@ -5,6 +5,7 @@ A personal portfolio website developed for the IT 110 Final Project using Larave
 ## Features
 
 ### Public Portfolio
+
 - Displays personal profile and introduction.
 - Showcases technical skills.
 - Displays saved portfolio projects.
@@ -12,6 +13,7 @@ A personal portfolio website developed for the IT 110 Final Project using Larave
 - Responsive layout for desktop and mobile devices.
 
 ### Admin Dashboard
+
 - Secure sign-in using Laravel authentication.
 - Dashboard displaying project statistics and recent projects.
 - Manage Projects page accessible through the sidebar.
@@ -19,6 +21,7 @@ A personal portfolio website developed for the IT 110 Final Project using Larave
 - Upload and manage project images.
 
 ### Owner Access Control
+
 - Only the designated portfolio owner can manage projects.
 - Non-owner accounts are denied access to project management.
 - Signed-out visitors are redirected to the login page.
@@ -182,34 +185,39 @@ exit
 
 The following browser checks were performed:
 
-| Test | Expected Result | Status |
-|---|---|---|
-| Add Project | New project appears in Manage Projects | Passed |
-| View Projects | Saved projects are displayed | Passed |
-| Edit Project | Project information is updated | Passed |
-| Delete Project | Selected project is removed | Passed |
-| Public Portfolio Refresh | Project changes appear after refreshing | Passed |
+| Test                       | Expected Result                                                        | Status |
+| -------------------------- | ---------------------------------------------------------------------- | ------ |
+| Add Project                | New project appears in Manage Projects                                 | Passed |
+| View Projects              | Saved projects are displayed                                           | Passed |
+| Edit Project               | Project information is updated                                         | Passed |
+| Delete Project             | Selected project is removed                                            | Passed |
+| Public Portfolio Refresh   | Project changes appear after refreshing                                | Passed |
 | Invalid Project Submission | Missing title displays a validation message and does not save a record | Passed |
-| Signed-out Access | Visitor is redirected to the login page | Passed |
-| Non-owner Access | Non-owner receives a 403 Forbidden response | Passed |
-| Owner Access | Portfolio owner can access project management | Passed |
-| Responsive Layout | Portfolio and dashboard are usable on desktop and mobile | Passed |
+| Signed-out Access          | Visitor is redirected to the login page                                | Passed |
+| Non-owner Access           | Non-owner receives a 403 Forbidden response                            | Passed |
+| Owner Access               | Portfolio owner can access project management                          | Passed |
+| Responsive Layout          | Portfolio and dashboard are usable on desktop and mobile               | Passed |
 
 ## Screenshots
 
 ### Public Portfolio
+
 ![Public Portfolio](docs/screenshots/public-portfolio.png)
 
 ### Admin Dashboard
+
 ![Admin Dashboard](docs/screenshots/admin-dashboard.png)
 
 ### Manage Projects
+
 ![Manage Projects](docs/screenshots/manage-projects.png)
 
 ### Add Project
+
 ![Add Project](docs/screenshots/add-project.png)
 
 ### Edit Project
+
 ![Edit Project](docs/screenshots/edit-project.png)
 
 ## Project Structure

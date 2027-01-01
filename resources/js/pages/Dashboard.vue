@@ -33,7 +33,6 @@ defineProps<{
     <Head title="Dashboard" />
 
     <div class="flex h-full flex-1 flex-col gap-6 overflow-x-auto p-6">
-
         <!-- Dashboard Heading -->
         <div>
             <h1 class="text-2xl font-bold tracking-tight">
@@ -47,9 +46,10 @@ defineProps<{
 
         <!-- Project Statistics -->
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
             <!-- Total Projects -->
-            <div class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar">
+            <div
+                class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar"
+            >
                 <p class="text-sm font-medium text-muted-foreground">
                     Total Projects
                 </p>
@@ -64,7 +64,9 @@ defineProps<{
             </div>
 
             <!-- Web Development -->
-            <div class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar">
+            <div
+                class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar"
+            >
                 <p class="text-sm font-medium text-muted-foreground">
                     Web Development
                 </p>
@@ -79,7 +81,9 @@ defineProps<{
             </div>
 
             <!-- Game Development -->
-            <div class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar">
+            <div
+                class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar"
+            >
                 <p class="text-sm font-medium text-muted-foreground">
                     Game Development
                 </p>
@@ -92,14 +96,13 @@ defineProps<{
                     Game development projects
                 </p>
             </div>
-
         </div>
 
         <!-- Quick Actions -->
-        <div class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar">
-            <h2 class="text-lg font-semibold">
-                Quick Actions
-            </h2>
+        <div
+            class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar"
+        >
+            <h2 class="text-lg font-semibold">Quick Actions</h2>
 
             <p class="mt-2 text-sm text-muted-foreground">
                 Manage your portfolio projects quickly.
@@ -130,26 +133,26 @@ defineProps<{
         </div>
 
         <!-- Portfolio Information -->
-        <div class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar">
-            <h2 class="text-lg font-semibold">
-                Portfolio Overview
-            </h2>
+        <div
+            class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar"
+        >
+            <h2 class="text-lg font-semibold">Portfolio Overview</h2>
 
             <p class="mt-3 text-sm leading-7 text-muted-foreground">
-                Your portfolio dashboard allows you to manage your academic
-                and personal projects. You can add new projects, update
-                existing information, upload project images, and remove
-                projects that are no longer needed.
+                Your portfolio dashboard allows you to manage your academic and
+                personal projects. You can add new projects, update existing
+                information, upload project images, and remove projects that are
+                no longer needed.
             </p>
         </div>
-        
+
         <!-- Recent Projects -->
-        <div class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar">
+        <div
+            class="rounded-xl border border-sidebar-border bg-white p-6 shadow-sm dark:bg-sidebar"
+        >
             <div class="flex items-center justify-between">
                 <div>
-                    <h2 class="text-lg font-semibold">
-                        Recent Projects
-                    </h2>
+                    <h2 class="text-lg font-semibold">Recent Projects</h2>
 
                     <p class="mt-2 text-sm text-muted-foreground">
                         Your latest portfolio additions.
@@ -164,18 +167,25 @@ defineProps<{
                 </Link>
             </div>
 
-            <div v-if="recentProjects.length === 0" class="mt-6 text-sm text-muted-foreground">
+            <div
+                v-if="recentProjects.length === 0"
+                class="mt-6 text-sm text-muted-foreground"
+            >
                 No projects have been added yet.
             </div>
 
             <div v-else class="mt-6 w-full overflow-x-auto">
                 <table class="w-full min-w-[650px] text-left text-sm">
                     <thead>
-                        <tr class="border-b border-sidebar-border text-muted-foreground">
+                        <tr
+                            class="border-b border-sidebar-border text-muted-foreground"
+                        >
                             <th class="px-3 py-3 font-medium">Project</th>
                             <th class="px-3 py-3 font-medium">Category</th>
                             <th class="px-3 py-3 font-medium">Date Added</th>
-                            <th class="px-3 py-3 text-right font-medium">Action</th>
+                            <th class="px-3 py-3 text-right font-medium">
+                                Action
+                            </th>
                         </tr>
                     </thead>
 
@@ -185,7 +195,6 @@ defineProps<{
                             :key="project.id"
                             class="border-b border-sidebar-border last:border-0"
                         >
-
                             <td class="px-3 py-4">
                                 <div class="flex items-center gap-3">
                                     <img
@@ -202,7 +211,6 @@ defineProps<{
                                         No image
                                     </div>
 
-
                                     <Link
                                         :href="`/projects/${project.id}/edit`"
                                         class="font-medium transition hover:text-[#A58B68] hover:underline"
@@ -212,13 +220,16 @@ defineProps<{
                                 </div>
                             </td>
 
-
                             <td class="px-3 py-4 text-muted-foreground">
                                 {{ project.category }}
                             </td>
 
                             <td class="px-3 py-4 text-muted-foreground">
-                                {{ new Date(project.created_at).toLocaleDateString() }}
+                                {{
+                                    new Date(
+                                        project.created_at,
+                                    ).toLocaleDateString()
+                                }}
                             </td>
 
                             <td class="px-3 py-4 text-right">

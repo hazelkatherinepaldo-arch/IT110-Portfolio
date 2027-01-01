@@ -20,7 +20,6 @@ const deleteProject = (id) => {
 
     <div class="min-h-screen bg-[#FAF9F6] px-6 py-10 text-[#292929]">
         <div class="mx-auto max-w-6xl">
-
             <div class="mb-10 flex items-center justify-between">
                 <div>
                     <h1 class="text-3xl font-bold">My Projects</h1>
@@ -66,7 +65,9 @@ const deleteProject = (id) => {
 
                     <!-- Project Details -->
                     <div class="flex flex-1 flex-col p-5">
-                        <p class="text-xs font-semibold uppercase tracking-wide text-[#A18A68]">
+                        <p
+                            class="text-xs font-semibold tracking-wide text-[#A18A68] uppercase"
+                        >
                             {{ project.category }}
                         </p>
 
@@ -79,8 +80,9 @@ const deleteProject = (id) => {
                         </p>
 
                         <!-- Edit and Delete Buttons -->
-                        <div class="mt-5 flex items-center gap-3 border-t border-gray-100 pt-4">
-
+                        <div
+                            class="mt-5 flex items-center gap-3 border-t border-gray-100 pt-4"
+                        >
                             <Link
                                 :href="`/projects/${project.id}/edit`"
                                 class="rounded-lg bg-[#292929] px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
@@ -95,12 +97,10 @@ const deleteProject = (id) => {
                             >
                                 Delete
                             </button>
-
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 </template>

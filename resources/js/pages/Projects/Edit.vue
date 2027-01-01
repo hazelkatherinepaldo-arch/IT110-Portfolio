@@ -29,7 +29,6 @@ const submit = () => {
 
     <div class="min-h-screen bg-[#FAF9F6] px-6 py-10 text-[#292929]">
         <div class="mx-auto max-w-3xl">
-
             <div class="mb-8">
                 <Link
                     href="/projects"
@@ -38,9 +37,7 @@ const submit = () => {
                     ← Back to Projects
                 </Link>
 
-                <h1 class="mt-5 text-3xl font-bold">
-                    Edit Project
-                </h1>
+                <h1 class="mt-5 text-3xl font-bold">Edit Project</h1>
 
                 <p class="mt-2 text-gray-500">
                     Update the details of your portfolio project.
@@ -63,14 +60,17 @@ const submit = () => {
                         v-model="form.title"
                         validation="required"
                         :validation-messages="{
-                            required: 'Please enter a project title.'
+                            required: 'Please enter a project title.',
                         }"
                         input-class="w-full rounded-lg border border-gray-300 px-4 py-3"
                         label-class="mb-2 block text-sm font-semibold"
                         message-class="mt-1 text-sm text-red-600"
                     />
 
-                    <p v-if="form.errors.title" class="mt-1 text-sm text-red-600">
+                    <p
+                        v-if="form.errors.title"
+                        class="mt-1 text-sm text-red-600"
+                    >
                         {{ form.errors.title }}
                     </p>
                 </div>
@@ -84,7 +84,7 @@ const submit = () => {
                         v-model="form.description"
                         validation="required"
                         :validation-messages="{
-                            required: 'Please enter a project description.'
+                            required: 'Please enter a project description.',
                         }"
                         :rows="5"
                         input-class="w-full rounded-lg border border-gray-300 px-4 py-3"
@@ -92,7 +92,10 @@ const submit = () => {
                         message-class="mt-1 text-sm text-red-600"
                     />
 
-                    <p v-if="form.errors.description" class="mt-1 text-sm text-red-600">
+                    <p
+                        v-if="form.errors.description"
+                        class="mt-1 text-sm text-red-600"
+                    >
                         {{ form.errors.description }}
                     </p>
                 </div>
@@ -104,21 +107,30 @@ const submit = () => {
                         label="Category"
                         v-model="form.category"
                         :options="[
-                            { label: 'Web Development', value: 'Web Development' },
-                            { label: 'Game Development', value: 'Game Development' },
+                            {
+                                label: 'Web Development',
+                                value: 'Web Development',
+                            },
+                            {
+                                label: 'Game Development',
+                                value: 'Game Development',
+                            },
                             { label: 'UI/UX Design', value: 'UI/UX Design' },
-                            { label: 'Other', value: 'Other' }
+                            { label: 'Other', value: 'Other' },
                         ]"
                         validation="required"
                         :validation-messages="{
-                            required: 'Please select a project category.'
+                            required: 'Please select a project category.',
                         }"
                         input-class="w-full rounded-lg border border-gray-300 px-4 py-3"
                         label-class="mb-2 block text-sm font-semibold"
                         message-class="mt-1 text-sm text-red-600"
                     />
 
-                    <p v-if="form.errors.category" class="mt-1 text-sm text-red-600">
+                    <p
+                        v-if="form.errors.category"
+                        class="mt-1 text-sm text-red-600"
+                    >
                         {{ form.errors.category }}
                     </p>
                 </div>
@@ -154,7 +166,10 @@ const submit = () => {
                         Upload a JPG, PNG, or WEBP image.
                     </p>
 
-                    <p v-if="form.errors.image" class="mt-1 text-sm text-red-600">
+                    <p
+                        v-if="form.errors.image"
+                        class="mt-1 text-sm text-red-600"
+                    >
                         {{ form.errors.image }}
                     </p>
                 </div>
@@ -171,12 +186,17 @@ const submit = () => {
                         message-class="mt-1 text-sm text-red-600"
                     />
 
-                    <p v-if="form.errors.project_url" class="mt-1 text-sm text-red-600">
+                    <p
+                        v-if="form.errors.project_url"
+                        class="mt-1 text-sm text-red-600"
+                    >
                         {{ form.errors.project_url }}
                     </p>
                 </div>
 
-                <div class="flex justify-end gap-3 border-t border-gray-100 pt-6">
+                <div
+                    class="flex justify-end gap-3 border-t border-gray-100 pt-6"
+                >
                     <Link
                         href="/projects"
                         class="rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium hover:bg-gray-50"
@@ -192,7 +212,6 @@ const submit = () => {
                         {{ form.processing ? 'Updating...' : 'Update Project' }}
                     </button>
                 </div>
-
             </FormKit>
         </div>
     </div>
